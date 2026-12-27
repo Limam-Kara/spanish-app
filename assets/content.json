@@ -1,0 +1,175 @@
+{
+  "version": 4,
+  "updated": "2026-12-27",
+  "words": [
+    {"session": 1, "es": "Me llamo…", "en": "My name is…"},
+    {"session": 1, "es": "Vivo en París", "en": "I live in Paris", "note": "París has an accent: pa-RÍS"},
+    {"session": 1, "es": "Soy marroquí", "en": "I'm Moroccan"},
+    {"session": 1, "es": "Soy estudiante", "en": "I'm a student", "note": "Don't forget the verb: y SOY estudiante"},
+    {"session": 1, "es": "Estudio informática", "en": "I study computer science", "note": "No 'en': estudio informática"},
+    {"session": 1, "es": "un café con leche", "en": "a coffee with milk", "note": "café → un (masculine)"},
+    {"session": 1, "es": "un vaso de agua", "en": "a glass of water", "note": "vaso ends in -o → un"},
+    {"session": 1, "es": "¿Algo más?", "en": "Anything else?"},
+    {"session": 1, "es": "No, gracias", "en": "No, thanks"},
+    {"session": 1, "es": "¿Puedo pagar con tarjeta?", "en": "Can I pay by card?", "note": "puedo = I can, pagar = to pay"},
+    {"session": 1, "es": "cuatro con cincuenta", "en": "four fifty (€4.50)", "note": "In Spain, 'con' is used for the cents"},
+    {"session": 1, "es": "¿Dónde está el baño?", "en": "Where is the bathroom?", "note": "Where something is → está"},
+    {"session": 1, "es": "a la izquierda", "en": "to the left", "note": "Long word = left"},
+    {"session": 1, "es": "a la derecha", "en": "to the right", "note": "Short word = right"},
+    {"session": 1, "es": "todo recto", "en": "straight ahead"},
+    {"session": 1, "es": "después", "en": "after / then"},
+    {"session": 1, "es": "Está cerca", "en": "It's close"},
+    {"session": 1, "es": "la segunda", "en": "the second one"},
+    {"session": 1, "es": "¿Es tu primera vez en Barcelona?", "en": "Is it your first time in Barcelona?", "note": "vez, not visita"},
+    {"session": 1, "es": "¿Te gusta la ciudad?", "en": "Do you like the city?"},
+    {"session": 1, "es": "Me gusta mucho", "en": "I like it a lot"},
+    {"session": 1, "es": "¿Eres de aquí?", "en": "Are you from here?"},
+    {"session": 1, "es": "Tienes que visitar…", "en": "You have to visit…"},
+    {"session": 1, "es": "increíble", "en": "incredible"},
+    {"session": 1, "es": "Mucho gusto", "en": "Nice to meet you"},
+    {"session": 1, "es": "Hasta luego", "en": "See you later"},
+    {"session": 1, "es": "¿Qué te pongo?", "en": "What can I get you? (in a shop or market)"},
+    {"session": 1, "es": "un kilo de fresas", "en": "a kilo of strawberries", "note": "kilo → un; don't forget 'de'; fresas is plural"},
+    {"session": 1, "es": "¿Cuánto es?", "en": "How much is it?", "note": "Think QUANtity → CUÁNto"},
+    {"session": 1, "es": "La cuenta, por favor", "en": "The bill, please", "note": "cuenta (e) = bill · cuánto (a) = how much · cuento (o) = story"},
+    {"session": 2, "es": "un billete para Plaza Cataluña", "en": "a ticket to Plaza Cataluña", "note": "billete → un; 'to' = para"},
+    {"session": 2, "es": "¿Qué línea va a…?", "en": "Which line goes to…?", "note": "qué = which"},
+    {"session": 2, "es": "La parada está a la derecha", "en": "The stop is on the right", "note": "Where the bus para (stops)"},
+    {"session": 2, "es": "verde", "en": "green"},
+    {"session": 2, "es": "¿Cuánto tarda?", "en": "How long does it take?"},
+    {"session": 2, "es": "unos diez minutos", "en": "about ten minutes", "note": "unos + number = about"},
+    {"session": 2, "es": "Está lejos", "en": "It's far", "note": "J sounds like Arabic 'kh': le-khos"},
+    {"session": 2, "es": "¿De dónde eres?", "en": "Where are you from?"},
+    {"session": 2, "es": "Nada más, gracias", "en": "Nothing else, thanks"},
+    {"session": 2, "es": "una ciudad", "en": "a city", "note": "Words ending in -dad are always una"},
+    {"session": 3, "es": "Una mesa para dos, por favor", "en": "A table for two, please", "note": "mesa (table), not misa (church mass)"},
+    {"session": 3, "es": "¿Qué quieres comer?", "en": "What do you want to eat?"},
+    {"session": 3, "es": "Quiero una paella", "en": "I want a paella"},
+    {"session": 3, "es": "¿Y para beber?", "en": "And to drink?"},
+    {"session": 3, "es": "agua sin gas", "en": "still water", "note": "sin = without"},
+    {"session": 3, "es": "¿Qué tal la comida?", "en": "How was the food?"},
+    {"session": 3, "es": "Está muy rico", "en": "It's really tasty", "note": "How it is right now → está"},
+    {"session": 3, "es": "Tengo una reserva a nombre de…", "en": "I have a booking under the name…"},
+    {"session": 3, "es": "la habitación", "en": "the room"},
+    {"session": 3, "es": "la segunda planta", "en": "the second floor"},
+    {"session": 3, "es": "¿Cuál es la contraseña del wifi?", "en": "What's the wifi password?"},
+    {"session": 3, "es": "No funciona", "en": "It doesn't work"},
+    {"session": 3, "es": "¿A qué hora es el desayuno?", "en": "What time is breakfast?"},
+    {"session": 3, "es": "de siete a diez", "en": "from seven to ten", "note": "de… a… = from… to…"}
+  ],
+  "rules": [
+    {
+      "session": 2,
+      "title": "Un or una?",
+      "summary": "Every Spanish noun is masculine or feminine. Masculine words take 'un' (a) and 'el' (the). Feminine words take 'una' and 'la'.\n\nQuick tricks:\n• Most words ending in -o → un\n• Most words ending in -a → una\n• Words ending in -dad → always una\n• Other endings (like café, billete): learn them with their word.\n\nIf you're not sure, say 'un': it's more common.",
+      "examples": ["un vaso, un kilo, un billete, un café", "una mesa, una fresa, una tarjeta, una paella", "una ciudad"],
+      "quiz": [
+        {"prompt": "___ vaso de agua", "options": ["un", "una"], "answer": 0, "explain": "vaso ends in -o → un"},
+        {"prompt": "___ fresa", "options": ["un", "una"], "answer": 1, "explain": "fresa ends in -a → una"},
+        {"prompt": "___ ciudad", "options": ["un", "una"], "answer": 1, "explain": "-dad words are always una"},
+        {"prompt": "___ billete", "options": ["un", "una"], "answer": 0, "explain": "billete is masculine: you learn this one"},
+        {"prompt": "___ mesa para dos", "options": ["un", "una"], "answer": 1, "explain": "mesa ends in -a → una"},
+        {"prompt": "___ kilo de fresas", "options": ["un", "una"], "answer": 0, "explain": "kilo ends in -o → un"},
+        {"prompt": "___ café con leche", "options": ["un", "una"], "answer": 0, "explain": "café is masculine"},
+        {"prompt": "___ tarjeta", "options": ["un", "una"], "answer": 1, "explain": "tarjeta ends in -a → una"}
+      ]
+    },
+    {
+      "session": 3,
+      "title": "Es or está?",
+      "summary": "Both mean 'is'.\n\nESTÁ → WHERE something is, or HOW something is right now (a feeling, a taste, a state).\n\nES → WHAT something is: things that don't change, descriptions, and times.",
+      "examples": ["¿Dónde está el baño? (where)", "El metro está cerca. (where)", "La paella está muy rica. (how it is now)", "Barcelona es una ciudad increíble. (what it is)", "¿Cuál es la contraseña? (what it is)", "¿A qué hora es el desayuno? (time)"],
+      "quiz": [
+        {"prompt": "El metro ___ cerca.", "options": ["es", "está"], "answer": 1, "explain": "Where something is → está"},
+        {"prompt": "Barcelona ___ una ciudad increíble.", "options": ["es", "está"], "answer": 0, "explain": "What it is → es"},
+        {"prompt": "¿Dónde ___ el baño?", "options": ["es", "está"], "answer": 1, "explain": "Where → always está"},
+        {"prompt": "La paella ___ muy rica.", "options": ["es", "está"], "answer": 1, "explain": "How it tastes right now → está"},
+        {"prompt": "¿A qué hora ___ el desayuno?", "options": ["es", "está"], "answer": 0, "explain": "Times → es"},
+        {"prompt": "La parada ___ a la derecha.", "options": ["es", "está"], "answer": 1, "explain": "Where → está"},
+        {"prompt": "Tu habitación ___ la número cinco.", "options": ["es", "está"], "answer": 0, "explain": "What it is → es"}
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "session": 2,
+      "title": "Un día en Barcelona",
+      "text": "Hola, me llamo Limo. Vivo en París, soy marroquí y soy estudiante. Estudio informática. Hoy es mi primera vez en Barcelona. ¡Es una ciudad increíble!\n\nPrimero, voy a un café. Digo: \"Hola, quiero un café con leche y un vaso de agua, por favor.\" El camarero pregunta: \"¿Algo más?\" Yo digo: \"No, gracias. ¿Puedo pagar con tarjeta?\" \"Sí, claro. Son cuatro con cincuenta.\"\n\nDespués, busco el metro. Pregunto a una mujer: \"Perdón, ¿dónde está el metro?\" Ella dice: \"Está cerca. Todo recto y la segunda a la izquierda.\"\n\nEn el metro, digo: \"Quiero un billete para Plaza Cataluña, por favor. ¿Qué línea va a Plaza Cataluña?\" \"La línea tres, la verde. La parada está a la derecha.\" \"¿Cuánto tarda?\" \"Unos diez minutos.\"\n\nLuego voy a La Boqueria. Quiero un kilo de fresas. \"¿Cuánto es?\" \"Son seis con veinte.\"\n\nUn chico me pregunta: \"¿Es tu primera vez en Barcelona? ¿Te gusta la ciudad?\" Yo digo: \"Sí, me gusta mucho. ¿Y tú, eres de aquí?\" \"Sí. Tienes que visitar la Sagrada Familia.\" \"¡Muchas gracias! Mucho gusto, ¡hasta luego!\"",
+      "glossary": {
+        "día": "day", "hola": "hello", "me": "me / myself", "llamo": "(me llamo) my name is", "vivo": "I live", "soy": "I am", "marroquí": "Moroccan", "estudiante": "student", "estudio": "I study", "informática": "computer science", "hoy": "today", "es": "is (what something is)", "mi": "my", "primera": "first", "vez": "time (one time)", "una": "a (feminine)", "un": "a (masculine)", "ciudad": "city", "increíble": "incredible", "primero": "first", "voy": "I go", "café": "coffee / café", "digo": "I say", "quiero": "I want", "con": "with", "leche": "milk", "vaso": "glass", "de": "of / from", "agua": "water", "por": "(por favor) please", "favor": "(por favor) please", "camarero": "waiter", "pregunta": "asks", "algo": "something", "más": "more", "yo": "I", "no": "no", "gracias": "thanks", "puedo": "I can", "pagar": "to pay", "tarjeta": "card", "sí": "yes", "claro": "of course", "son": "it's / they are", "cuatro": "four", "cincuenta": "fifty", "después": "after / then", "busco": "I look for", "metro": "metro / subway", "pregunto": "I ask", "mujer": "woman", "perdón": "excuse me", "dónde": "where", "está": "is (where / how now)", "ella": "she", "dice": "says", "cerca": "close / near", "todo": "(todo recto) straight", "recto": "(todo recto) straight ahead", "y": "and", "la": "the (feminine)", "el": "the (masculine)", "segunda": "second", "izquierda": "left", "en": "in / on", "billete": "ticket", "para": "for / to", "qué": "what / which", "línea": "line", "va": "goes", "tres": "three", "verde": "green", "parada": "stop", "derecha": "right", "cuánto": "how much / how long", "tarda": "it takes (time)", "unos": "about (before a number)", "diez": "ten", "minutos": "minutes", "luego": "then / later", "kilo": "kilo", "fresas": "strawberries", "seis": "six", "veinte": "twenty", "chico": "boy", "tu": "your", "te": "you", "gusta": "(me gusta) I like it", "mucho": "a lot", "tú": "you", "eres": "you are", "aquí": "here", "tienes": "(tienes que) you have to", "que": "that / (tener que) have to", "visitar": "to visit", "muchas": "many / (muchas gracias) thanks a lot", "gusto": "pleasure (mucho gusto = nice to meet you)", "hasta": "until (hasta luego = see you later)", "ir": "to go"
+      },
+      "questions": [
+        {"prompt": "What does Limo order at the café?", "options": ["Two coffees", "A coffee with milk and a glass of water", "A tea and a croissant"], "answer": 1},
+        {"prompt": "How much does it cost?", "options": ["€6.20", "€5.40", "€4.50"], "answer": 2, "explain": "cuatro con cincuenta = 4.50"},
+        {"prompt": "Where is the metro?", "options": ["Straight ahead, second on the left", "Straight ahead, first on the right", "Far away, on the left"], "answer": 0},
+        {"prompt": "How long does the metro take?", "options": ["11 minutes", "About 10 minutes", "About 2 minutes"], "answer": 1, "explain": "unos diez minutos = about ten minutes"},
+        {"prompt": "What does the boy say Limo has to visit?", "options": ["La Boqueria", "Plaza Cataluña", "The Sagrada Familia"], "answer": 2}
+      ]
+    },
+    {
+      "session": 3,
+      "title": "Una noche en Barcelona",
+      "text": "Mi amigo y yo llegamos al hotel. Digo: \"Hola, tengo una reserva a nombre de Limo.\" La recepcionista dice: \"Muy bien. Tu habitación es la número cinco. Está en la segunda planta.\"\n\nPregunto: \"¿Cuál es la contraseña del wifi?\" y \"¿A qué hora es el desayuno?\" Ella dice: \"De siete a diez.\"\n\nEn la habitación, el wifi no funciona. ¡Qué problema! Bajo y digo: \"Perdón, el wifi no funciona.\" Ella dice: \"Lo siento. Ahora funciona.\"\n\nPor la noche, tenemos hambre. Pregunto: \"¿Dónde está un buen restaurante?\" Ella dice: \"Está cerca. Todo recto y la primera a la derecha. No está lejos.\"\n\nEn el restaurante digo: \"Hola, una mesa para dos, por favor.\" El camarero pregunta: \"¿Qué quieres comer?\" \"Quiero una paella.\" \"¿Y para beber?\" \"Un vaso de agua sin gas, por favor.\"\n\nDespués, el camarero pregunta: \"¿Qué tal la comida?\" Yo digo: \"¡Está muy rico!\" Barcelona es una ciudad increíble. Al final digo: \"La cuenta, por favor.\"",
+      "glossary": {
+        "una": "a (feminine)", "un": "a (masculine)", "noche": "night", "en": "in / on", "mi": "my", "amigo": "friend", "y": "and", "yo": "I", "llegamos": "we arrive", "al": "to the", "hotel": "hotel", "digo": "I say", "hola": "hello", "tengo": "I have", "reserva": "booking", "a": "to / at", "nombre": "name", "de": "of / from", "la": "the (feminine)", "el": "the (masculine)", "recepcionista": "receptionist", "dice": "says", "muy": "very", "bien": "good / well", "tu": "your", "habitación": "room", "es": "is (what something is)", "número": "number", "cinco": "five", "está": "is (where / how now)", "segunda": "second", "planta": "floor", "pregunto": "I ask", "cuál": "what / which one", "contraseña": "password", "del": "of the", "wifi": "wifi", "qué": "what", "hora": "hour / time", "desayuno": "breakfast", "ella": "she", "siete": "seven", "diez": "ten", "no": "no / not", "funciona": "works", "problema": "problem", "bajo": "I go down", "perdón": "excuse me", "lo": "it", "siento": "(lo siento) I'm sorry", "ahora": "now", "por": "in / for", "tenemos": "we have", "hambre": "hunger (tener hambre = to be hungry)", "dónde": "where", "buen": "good", "restaurante": "restaurant", "cerca": "close / near", "todo": "(todo recto) straight", "recto": "(todo recto) straight ahead", "primera": "first", "derecha": "right", "lejos": "far", "mesa": "table", "para": "for", "dos": "two", "favor": "(por favor) please", "camarero": "waiter", "pregunta": "asks", "quieres": "you want", "comer": "to eat", "quiero": "I want", "paella": "paella (rice dish)", "beber": "to drink", "vaso": "glass", "agua": "water", "sin": "without", "gas": "gas (sin gas = still)", "después": "after / then", "tal": "(qué tal) how is / how was", "comida": "food", "rico": "tasty", "ciudad": "city", "increíble": "incredible", "final": "end (al final = at the end)", "cuenta": "bill"
+      },
+      "questions": [
+        {"prompt": "What is Limo's room number, and which floor is it on?", "options": ["Room 5, second floor", "Room 2, fifth floor", "Room 7, first floor"], "answer": 0},
+        {"prompt": "What time is breakfast?", "options": ["At 7:10", "From 7 to 10", "At 10"], "answer": 1, "explain": "de siete a diez = from seven to ten"},
+        {"prompt": "What problem does Limo have in the room?", "options": ["The door doesn't open", "There is no water", "The wifi doesn't work"], "answer": 2},
+        {"prompt": "Is the restaurant near or far?", "options": ["Far", "Near", "We don't know"], "answer": 1, "explain": "Está cerca… No está lejos."},
+        {"prompt": "El hotel ___ cerca.", "options": ["es", "está"], "answer": 1, "explain": "Where → está"},
+        {"prompt": "Barcelona ___ una ciudad increíble.", "options": ["es", "está"], "answer": 0, "explain": "What it is → es"},
+        {"prompt": "La paella ___ muy rica.", "options": ["es", "está"], "answer": 1, "explain": "How it is right now → está"}
+      ]
+    }
+  ],
+  "drills": [
+    {"id": "un_una", "title": "Un or una?", "tip": "-o → un · -a → una · -dad and -ción → una",
+      "items": [
+        {"prompt": "___ vaso de agua", "options": ["un", "una"], "answer": 0, "explain": "vaso ends in -o → un"},
+        {"prompt": "___ café con leche", "options": ["un", "una"], "answer": 0, "explain": "café is masculine: learn this one"},
+        {"prompt": "___ billete para Plaza Cataluña", "options": ["un", "una"], "answer": 0, "explain": "billete is masculine: learn this one"},
+        {"prompt": "___ kilo de fresas", "options": ["un", "una"], "answer": 0, "explain": "kilo ends in -o → un"},
+        {"prompt": "___ amigo de París", "options": ["un", "una"], "answer": 0, "explain": "amigo ends in -o → un"},
+        {"prompt": "___ restaurante cerca de aquí", "options": ["un", "una"], "answer": 0, "explain": "restaurante is masculine: learn this one"},
+        {"prompt": "___ día en Barcelona", "options": ["un", "una"], "answer": 0, "explain": "A trap! día ends in -a, but it is masculine: un día"},
+        {"prompt": "___ problema con el wifi", "options": ["un", "una"], "answer": 0, "explain": "A trap! problema ends in -a, but it is masculine: un problema"},
+        {"prompt": "___ mesa para dos", "options": ["un", "una"], "answer": 1, "explain": "mesa ends in -a → una"},
+        {"prompt": "___ paella", "options": ["un", "una"], "answer": 1, "explain": "paella ends in -a → una"},
+        {"prompt": "___ tarjeta", "options": ["un", "una"], "answer": 1, "explain": "tarjeta ends in -a → una"},
+        {"prompt": "___ reserva a nombre de Limo", "options": ["un", "una"], "answer": 1, "explain": "reserva ends in -a → una"},
+        {"prompt": "___ ciudad increíble", "options": ["un", "una"], "answer": 1, "explain": "-dad words are always una"},
+        {"prompt": "___ habitación en la segunda planta", "options": ["un", "una"], "answer": 1, "explain": "-ción words are always una"}
+      ]},
+    {"id": "es_esta", "title": "Es or está?", "tip": "WHERE or HOW now → está · WHAT it is → es",
+      "items": [
+        {"prompt": "¿Dónde ___ el metro?", "options": ["es", "está"], "answer": 1, "explain": "Where → está"},
+        {"prompt": "El hotel ___ cerca.", "options": ["es", "está"], "answer": 1, "explain": "Where → está"},
+        {"prompt": "El restaurante ___ lejos.", "options": ["es", "está"], "answer": 1, "explain": "Where → está"},
+        {"prompt": "La parada ___ a la derecha.", "options": ["es", "está"], "answer": 1, "explain": "Where → está"},
+        {"prompt": "Tu habitación ___ en la segunda planta.", "options": ["es", "está"], "answer": 1, "explain": "Where the room is → está"},
+        {"prompt": "La paella ___ muy rica.", "options": ["es", "está"], "answer": 1, "explain": "How it tastes right now → está"},
+        {"prompt": "Limo ___ cansado.", "options": ["es", "está"], "answer": 1, "explain": "How he feels right now (tired) → está"},
+        {"prompt": "Barcelona ___ una ciudad increíble.", "options": ["es", "está"], "answer": 0, "explain": "What it is → es"},
+        {"prompt": "¿Cuál ___ la contraseña del wifi?", "options": ["es", "está"], "answer": 0, "explain": "What it is → es"},
+        {"prompt": "¿A qué hora ___ el desayuno?", "options": ["es", "está"], "answer": 0, "explain": "Times → es"},
+        {"prompt": "¿Cuánto ___?", "options": ["es", "está"], "answer": 0, "explain": "Prices → es: ¿Cuánto es?"},
+        {"prompt": "Limo ___ estudiante.", "options": ["es", "está"], "answer": 0, "explain": "What he is → es"},
+        {"prompt": "La línea tres ___ la verde.", "options": ["es", "está"], "answer": 0, "explain": "Which one it is → es"},
+        {"prompt": "Tu habitación ___ la número cinco.", "options": ["es", "está"], "answer": 0, "explain": "Which one it is → es"}
+      ]},
+    {"id": "cuanto_cuenta", "title": "Cuánto, cuenta or cuento?", "tip": "cuánto = how much · cuenta = the bill · cuento = a story",
+      "items": [
+        {"prompt": "\"How much is it?\" → ¿___ es?", "options": ["Cuánto", "Cuenta", "Cuento"], "answer": 0, "explain": "QUANtity → CUÁNto"},
+        {"prompt": "\"How long does it take?\" → ¿___ tarda?", "options": ["Cuento", "Cuánto", "Cuenta"], "answer": 1, "explain": "How much, how long → always cuánto"},
+        {"prompt": "\"The bill, please.\" → La ___, por favor.", "options": ["cuánto", "cuenta", "cuento"], "answer": 1, "explain": "cuenta, with an E, is the bill"},
+        {"prompt": "\"a story\" → un ___", "options": ["cuenta", "cuánto", "cuento"], "answer": 2, "explain": "cuento ends in -o → un cuento, a story"},
+        {"prompt": "What does \"cuenta\" mean?", "options": ["how much", "the bill", "a story"], "answer": 1, "explain": "La cuenta, por favor = the bill, please"},
+        {"prompt": "What does \"cuánto\" mean?", "options": ["a story", "the bill", "how much"], "answer": 2, "explain": "QUANtity → CUÁNto"},
+        {"prompt": "You have finished eating and want to pay. What do you say?", "options": ["¿Cuánto tarda?", "La cuenta, por favor", "Un cuento, por favor"], "answer": 1, "explain": "cuenta = the bill"},
+        {"prompt": "You want the price of the strawberries. What do you say?", "options": ["¿Cuánto es?", "¿Cuánto tarda?", "¿Dónde está?"], "answer": 0, "explain": "cuánto es = how much is it"},
+        {"prompt": "You want to know how long the metro takes. What do you say?", "options": ["¿Cuánto es?", "La cuenta, por favor", "¿Cuánto tarda?"], "answer": 2, "explain": "tarda = it takes (time)"}
+      ]}
+  ]
+}
