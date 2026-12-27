@@ -63,11 +63,11 @@ The app stays on the phone after you remove the cable.
 - **Weak points:** 9 questions from `drills` in the lessons file. The topic with the most mistakes gets more questions.
 - **Colours:** blue for un / el, pink for una / la. The app follows the phone's dark mode. All colours are in `lib/theme.dart`.
 
-## New lessons from GitHub
+## New lessons
 
-1. Create a public GitHub repo and put `assets/content.json` in it.
-2. Paste its raw link in `lib/config.dart`, then install the app again (your progress stays).
-3. From then on, the app loads new lessons when you open it. Raise `"version"` with each update.
+The app downloads `assets/content.json` from this repo each time it opens. To add a lesson, change that file and raise `"version"`. No new APK is needed.
+
+When the code changes, GitHub builds a new APK. It is on the Releases page.
 
 ## Lessons file (`assets/content.json`)
 

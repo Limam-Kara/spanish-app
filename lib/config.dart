@@ -1,4 +1,4 @@
-/// Paste the raw GitHub URL of your content.json here, for example:
-/// https://raw.githubusercontent.com/<your-user>/<your-repo>/main/content.json
-/// Leave it empty to use only the copy bundled inside the app.
-const String contentUrl = '';
+/// The lessons file on GitHub. The app downloads it each time it opens, so new
+/// lessons arrive without a new APK. The repo must be public for this to work.
+const String contentUrl =
+    'https://raw.githubusercontent.com/Limam-Kara/spanish-app/main/assets/content.json';
