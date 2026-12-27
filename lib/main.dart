@@ -45,12 +45,19 @@ class _ShellState extends State<Shell> {
   }
 
   Future<void> _load() async {
-    final c = await ContentRepo.load();
-    final p = Progress(PrefsStore(await SharedPreferences.getInstance()));
+    if (content == null) {
+      final c = await ContentRepo.local();
+      final p = Progress(PrefsStore(await SharedPreferences.getInstance()));
+      if (!mounted) return;
+      setState(() {
+        content = c;
+        progress = p;
+      });
+    }
+    final fresh = await ContentRepo.fetch();
     if (!mounted) return;
     setState(() {
-      content = c;
-      progress = p;
+      if (fresh != null && fresh.version >= content!.version) content = fresh;
     });
   }
 
@@ -59,7 +66,8 @@ class _ShellState extends State<Shell> {
     final c = content;
     final p = progress;
     if (c == null || p == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      // Same green as the splash screen, so there is no flash.
+      return const Scaffold(backgroundColor: Color(0xFF0A7546));
     }
     final pages = <Widget>[
       TodayScreen(

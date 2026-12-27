@@ -14,26 +14,27 @@ import 'progress.dart';
 class ContentRepo {
   static const _cacheKey = 'content_cache';
 
-  /// Newest of: GitHub file, cached copy, bundled copy.
-  static Future<Content> load() async {
-    final prefs = await SharedPreferences.getInstance();
-
-    if (contentUrl.isNotEmpty) {
-      try {
-        final r = await http
-            .get(Uri.parse(contentUrl))
-            .timeout(const Duration(seconds: 8));
-        if (r.statusCode == 200) {
-          final body = utf8.decode(r.bodyBytes);
-          final c = Content.fromJson(jsonDecode(body) as Map<String, dynamic>);
-          await prefs.setString(_cacheKey, body);
-          return c;
-        }
-      } catch (_) {
-        // Offline or bad file: fall back below.
-      }
+  /// The lessons on GitHub, or null when offline or the file is broken.
+  static Future<Content?> fetch() async {
+    if (contentUrl.isEmpty) return null;
+    try {
+      final r = await http
+          .get(Uri.parse(contentUrl))
+          .timeout(const Duration(seconds: 8));
+      if (r.statusCode != 200) return null;
+      final body = utf8.decode(r.bodyBytes);
+      final c = Content.fromJson(jsonDecode(body) as Map<String, dynamic>);
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_cacheKey, body);
+      return c;
+    } catch (_) {
+      return null;
     }
+  }
 
+  /// The lessons already on the phone, so the app opens at once.
+  static Future<Content> local() async {
+    final prefs = await SharedPreferences.getInstance();
     final bundled = Content.fromJson(
       jsonDecode(await rootBundle.loadString('assets/content.json'))
           as Map<String, dynamic>,
