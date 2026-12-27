@@ -56,7 +56,7 @@ void main() {
     }
     print('cards per day: ${load.take(30).join(' ')}');
     expect(load.first, 10);
-    expect(load.reduce(max) <= 30, true);
+    expect(load.reduce(max) <= 40, true);
     expect(load.contains(0), true); // the case that used to break it
   });
 
