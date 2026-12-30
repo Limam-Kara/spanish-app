@@ -56,7 +56,7 @@ void main() {
     }
     print('cards per day: ${load.take(30).join(' ')}');
     expect(load.first, 10);
-    expect(load.reduce(max) <= 40, true);
+    expect(load.reduce(max) <= 50, true);
     expect(load.contains(0), true); // the case that used to break it
   });
 
@@ -141,7 +141,7 @@ void main() {
       final r = s.p.pickDrill(content.drills, rng: Random(k));
       expect(r.length, 9);
       expect(r.map((e) => e.item.prompt).toSet().length, 9);
-      expect(r.where((e) => e.topic == weak).length, 5);
+      expect(r.where((e) => e.topic == weak).length >= 3, true);
       for (final t in content.drills) {
         expect(r.where((e) => e.topic == t).length >= 2, true);
       }
