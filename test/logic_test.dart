@@ -5,6 +5,8 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spanish_app/models.dart';
 import 'package:spanish_app/progress.dart';
+import 'package:spanish_app/reminders.dart';
+import 'package:spanish_app/speech.dart';
 
 class MapStore implements Store {
   final Map<String, int> data = {};
@@ -44,11 +46,12 @@ void main() {
 
   test('a perfect student never loses the streak', () async {
     final s = Sim();
+    final some = ids.take(200).toList(); // small enough to have days off
     var before = 0;
     final load = <int>[];
     for (var d = 0; d < 90; d++) {
       expect(s.p.streak >= before, true);
-      final n = await s.study(ids);
+      final n = await s.study(some);
       load.add(n);
       expect(s.p.streak, n > 0 ? before + 1 : before);
       before = s.p.streak;
@@ -58,6 +61,15 @@ void main() {
     expect(load.first, 10);
     expect(load.reduce(max) <= 50, true);
     expect(load.contains(0), true); // the case that used to break it
+  });
+
+  test('the daily load stays reasonable with all the cards', () async {
+    final s = Sim();
+    for (var d = 0; d < 90; d++) {
+      expect(await s.study(ids) <= 50, true);
+      s.nextDay();
+    }
+    expect(s.p.learned(ids), ids.length); // all of them before the trip
   });
 
   test('one missed day uses the freeze, two reset the streak', () async {
@@ -164,10 +176,79 @@ void main() {
       for (final d in content.drills) ...d.items,
       for (final r in content.rules) ...r.quiz,
       for (final st in content.stories) ...st.questions,
+      for (final v in content.videos) ...[...v.questions, ...?v.rule?.quiz],
     ];
     for (final q in all) {
       expect(q.answer >= 0 && q.answer < q.options.length, true);
       expect(q.options.toSet().length, q.options.length);
     }
+  });
+
+  test('speech: accents, digits and small words are forgiven', () {
+    expect(checkSpeech(['¿Dónde está el baño?'], ['donde esta el baño']).perfect,
+        true);
+    expect(checkSpeech(['Una mesa para dos'], ['una mesa para 2']).perfect, true);
+    final half = checkSpeech(['Quiero un café con leche'], ['quiero un té']);
+    expect(half.perfect, false);
+    expect(half.words.where((w) => w.ok).length, 2);
+    expect(checkSpeech(['La cuenta, por favor'], ['']).score, 0);
+    for (final r in content.rolePlays) {
+      for (final t in r.turns) {
+        expect(checkSpeech(t.answers, [t.answers.first]).perfect, true);
+      }
+    }
+  });
+
+  test('every word has a topic and a full lesson exists', () {
+    final topics = {for (final t in content.topics) t.id};
+    for (final w in content.words) {
+      expect(topics.contains(w.topic), true);
+    }
+    expect(ids.toSet().length, ids.length);
+  });
+
+  test('videos: help in English, times inside the video, and saved', () async {
+    expect(content.videos.length, 5);
+    final s = Sim();
+    for (final v in content.videos) {
+      expect(v.id.length, 11);
+      expect(v.rule != null, true);
+      for (final q in v.questions) {
+        expect(q.promptEn.isNotEmpty, true);
+        expect(q.optionsEn.length, q.options.length);
+        expect(q.at! < v.minutes * 60, true);
+      }
+      expect(s.p.videoDone(v), false);
+      await s.p.finishVideo(v);
+      expect(s.p.videoDone(v), true);
+    }
+    final t = Sim();
+    await t.p.importJson(s.p.exportJson());
+    expect(t.p.videoDone(content.videos.first), true);
+  });
+
+  test('reminder: 10 pm, one a day, none when you studied', () {
+    List<Reminder> plan(DateTime now, {bool done = false, int streak = 0}) =>
+        planReminders(
+          now: now,
+          minuteOfDay: 22 * 60,
+          doneToday: done,
+          streak: streak,
+        );
+    final evening = plan(DateTime(2027, 1, 4, 18), streak: 3);
+    expect(evening.length, 14);
+    expect(evening.first.when, DateTime(2027, 1, 4, 22));
+    expect(evening.first.title.contains('3'), true);
+    expect(evening[1].title.contains('3'), false);
+    expect(plan(DateTime(2027, 1, 4, 18), done: true).first.when,
+        DateTime(2027, 1, 5, 22));
+    expect(plan(DateTime(2027, 1, 4, 23)).first.when,
+        DateTime(2027, 1, 5, 22));
+    // You studied at 1 am: that was last night, so tonight still counts.
+    expect(plan(DateTime(2027, 1, 5, 1), done: true).first.when,
+        DateTime(2027, 1, 5, 22));
+    // The clocks change on March 28.
+    final spring = plan(DateTime(2027, 3, 26, 12));
+    expect(spring.every((r) => r.when.hour == 22), true);
   });
 }

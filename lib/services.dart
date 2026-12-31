@@ -97,10 +97,15 @@ class Speaker {
   }
 
   /// 0.5 is normal speed on Android.
-  static Future<void> say(String text, {double rate = 0.45}) async {
+  static Future<void> say(
+    String text, {
+    double rate = 0.45,
+    double pitch = 1,
+  }) async {
     if (!await prepare()) return;
     try {
       await _tts.setSpeechRate(rate);
+      await _tts.setPitch(pitch);
       await _tts.stop();
       await _tts.speak(text.replaceAll('…', ''));
     } catch (_) {}

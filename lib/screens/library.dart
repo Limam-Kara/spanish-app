@@ -7,42 +7,13 @@ import '../services.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
-/// A page title, then plain rows with a line between them.
-class _LibraryList extends StatelessWidget {
-  final String title;
-  final Widget? header;
-  final String empty;
-  final List<Widget> rows;
-  const _LibraryList({
-    required this.title,
-    this.header,
-    required this.empty,
-    required this.rows,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    final p = Palette.of(context);
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
-      children: [
-        Text(title, style: t.displaySmall),
-        const SizedBox(height: 12),
-        if (header != null) header!,
-        const SizedBox(height: 8),
-        if (rows.isEmpty) Text(empty, style: t.bodyLarge),
-        for (final r in rows) ...[r, Divider(height: 1, color: p.rule)],
-      ],
-    );
-  }
-}
-
 class _LibraryRow extends StatelessWidget {
   final String title;
   final String preview;
   final Widget Function() page;
+  final String img;
   const _LibraryRow({
+    this.img = '',
     required this.title,
     required this.preview,
     required this.page,
@@ -54,6 +25,7 @@ class _LibraryRow extends StatelessWidget {
     final p = Palette.of(context);
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(vertical: 10),
+      leading: img.isEmpty ? null : Picture(img, size: 52),
       title: Text(title, style: t.titleLarge),
       subtitle: Text(
         preview,
@@ -72,27 +44,43 @@ class _LibraryRow extends StatelessWidget {
 
 // --------------------------------------------------------------- stories
 
-class StoriesScreen extends StatelessWidget {
+/// Everything to read: stories first, then grammar.
+class ReadScreen extends StatelessWidget {
   final Content content;
   final Progress progress;
-  const StoriesScreen({
-    super.key,
-    required this.content,
-    required this.progress,
-  });
+  const ReadScreen({super.key, required this.content, required this.progress});
 
   @override
   Widget build(BuildContext context) {
-    return _LibraryList(
-      title: 'Stories',
-      empty: 'Your first story will appear here after a lesson.',
-      rows: [
-        for (final s in content.stories.reversed)
+    final t = Theme.of(context).textTheme;
+    final line = Divider(height: 1, color: Palette.of(context).rule);
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+      children: [
+        Text('Read', style: t.displaySmall),
+        const SizedBox(height: 16),
+        Text('Stories', style: t.headlineSmall),
+        for (final s in content.stories.reversed) ...[
           _LibraryRow(
+            img: s.img,
             title: s.title,
             preview: s.text.split('\n').first,
             page: () => StoryPage(story: s, progress: progress),
           ),
+          line,
+        ],
+        const SizedBox(height: 32),
+        Text('Grammar', style: t.headlineSmall),
+        const SizedBox(height: 4),
+        const GenderKey(),
+        for (final r in content.rules.reversed) ...[
+          _LibraryRow(
+            title: r.title,
+            preview: r.summary.split('\n').first,
+            page: () => RulePage(rule: r),
+          ),
+          line,
+        ],
       ],
     );
   }
@@ -254,7 +242,9 @@ class _TappableTextState extends State<TappableText> {
     }
     return Text.rich(
       TextSpan(
-        style: Theme.of(context).textTheme.bodyLarge
+        style: Theme.of(context)
+            .textTheme
+            .bodyLarge
             ?.copyWith(fontSize: 20, height: 1.65),
         children: spans,
       ),
@@ -264,60 +254,52 @@ class _TappableTextState extends State<TappableText> {
 
 // --------------------------------------------------------------- grammar
 
-class GrammarScreen extends StatelessWidget {
-  final Content content;
-  const GrammarScreen({super.key, required this.content});
-
-  @override
-  Widget build(BuildContext context) {
-    return _LibraryList(
-      title: 'Grammar',
-      header: const GenderKey(),
-      empty: 'Your first rule will appear here after a lesson.',
-      rows: [
-        for (final r in content.rules.reversed)
-          _LibraryRow(
-            title: r.title,
-            preview: r.summary.split('\n').first,
-            page: () => RulePage(rule: r),
-          ),
-      ],
-    );
-  }
-}
-
 class RulePage extends StatelessWidget {
   final Rule rule;
   const RulePage({super.key, required this.rule});
 
   @override
   Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    final p = Palette.of(context);
     return Scaffold(
       appBar: AppBar(),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(24, 4, 24, 32),
-        children: [
-          Text(rule.title, style: t.headlineMedium),
-          const SizedBox(height: 14),
-          Text(rule.summary, style: t.bodyLarge),
-          const SizedBox(height: 20),
-          for (final e in rule.examples)
-            Row(
-              children: [
-                Expanded(child: Text(e, style: t.titleMedium)),
-                SpeakButton(text: e.split(' (').first),
-              ],
-            ),
-          if (rule.quiz.isNotEmpty) ...[
-            const SizedBox(height: 20),
-            Divider(height: 1, color: p.rule),
-            const SizedBox(height: 24),
-            QuizView(items: rule.quiz),
-          ],
-        ],
+        children: [RuleView(rule: rule)],
       ),
+    );
+  }
+}
+
+/// A rule, its examples and its exercise. Also used under the videos.
+class RuleView extends StatelessWidget {
+  final Rule rule;
+  const RuleView({super.key, required this.rule});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final p = Palette.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(rule.title, style: t.headlineMedium),
+        const SizedBox(height: 14),
+        Text(rule.summary, style: t.bodyLarge),
+        const SizedBox(height: 20),
+        for (final e in rule.examples)
+          Row(
+            children: [
+              Expanded(child: Text(e, style: t.titleMedium)),
+              SpeakButton(text: e.split(' (').first),
+            ],
+          ),
+        if (rule.quiz.isNotEmpty) ...[
+          const SizedBox(height: 20),
+          Divider(height: 1, color: p.rule),
+          const SizedBox(height: 24),
+          QuizView(items: rule.quiz),
+        ],
+      ],
     );
   }
 }

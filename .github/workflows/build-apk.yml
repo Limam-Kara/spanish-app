@@ -9,6 +9,7 @@ on:
       - 'lib/**'
       - 'android/**'
       - 'assets/fonts/**'
+      - 'assets/pictures/**'
       - '.github/signing/**'
       - 'pubspec.*'
       - '.github/workflows/build-apk.yml'

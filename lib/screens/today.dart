@@ -3,17 +3,27 @@ import 'package:material_ui/material_ui.dart';
 import '../models.dart';
 import '../progress.dart';
 import '../theme.dart';
+import '../widgets.dart';
 import 'library.dart';
 import 'sessions.dart';
 import 'settings.dart';
+import 'speaking.dart';
 
 class _Stop {
+  final String img;
   final String title;
   final String detail;
   final String action;
   final bool done;
   final Widget Function() page;
-  const _Stop(this.title, this.detail, this.action, this.done, this.page);
+  const _Stop(
+    this.img,
+    this.title,
+    this.detail,
+    this.action,
+    this.done,
+    this.page,
+  );
 }
 
 /// Tonight's study drawn as a metro line. Only the next stop has a button.
@@ -47,20 +57,23 @@ class TodayScreen extends StatelessWidget {
     final learned = progress.learned(content.wordIds);
     final total = content.words.length;
     final streak = progress.streak;
+    final talk = progress.nextRolePlay(content.rolePlays);
 
     final stops = <_Stop>[
       _Stop(
+        '🃏',
         'Cards',
         due > 0
             ? (due == 1 ? '1 card to review' : '$due cards to review')
             : (progress.doneToday
-                  ? 'Finished'
-                  : 'No cards today, your streak is safe'),
+                ? 'Finished'
+                : 'No cards today, your streak is safe'),
         'Start cards',
         due == 0,
         () => CardsPage(content: content, progress: progress),
       ),
       _Stop(
+        '🎧',
         'Listening',
         progress.listeningDone
             ? 'Finished'
@@ -71,6 +84,7 @@ class TodayScreen extends StatelessWidget {
       ),
       if (content.drills.isNotEmpty)
         _Stop(
+          '🎯',
           'Weak points',
           progress.drillDone
               ? 'Finished'
@@ -79,8 +93,19 @@ class TodayScreen extends StatelessWidget {
           progress.drillDone,
           () => DrillPage(content: content, progress: progress),
         ),
+      if (talk != null)
+        _Stop(
+          '🎙️',
+          'Speaking',
+          progress.speakingDone ? 'Finished' : talk.title,
+          'Start speaking',
+          progress.speakingDone,
+          () => SpeakingPage(
+              content: content, progress: progress, rolePlay: talk),
+        ),
       if (content.stories.isNotEmpty)
         _Stop(
+          '📖',
           'Story',
           progress.storyDone ? 'Finished' : content.stories.last.title,
           'Read the story',
@@ -232,15 +257,28 @@ class _StopRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      stop.title,
-                      style: t.titleLarge?.copyWith(
-                        color: isNext || stop.done ? p.ink : p.soft,
-                      ),
-                    ),
-                    Text(
-                      stop.detail,
-                      style: t.bodyMedium?.copyWith(color: p.soft),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                stop.title,
+                                style: t.titleLarge?.copyWith(
+                                  color: isNext || stop.done ? p.ink : p.soft,
+                                ),
+                              ),
+                              Text(
+                                stop.detail,
+                                style: t.bodyMedium?.copyWith(color: p.soft),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Picture(stop.img, size: isNext ? 56 : 40),
+                      ],
                     ),
                     if (isNext) ...[
                       const SizedBox(height: 14),

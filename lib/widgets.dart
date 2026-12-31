@@ -23,7 +23,13 @@ TextStyle? genderStyle(String token, Palette p) {
 class SpanishText extends StatelessWidget {
   final String text;
   final TextStyle? style;
-  const SpanishText(this.text, {super.key, this.style});
+  final TextAlign align;
+  const SpanishText(
+    this.text, {
+    super.key,
+    this.style,
+    this.align = TextAlign.center,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +42,93 @@ class SpanishText extends StatelessWidget {
             TextSpan(text: m.group(0), style: genderStyle(m.group(0)!, p)),
         ],
       ),
-      textAlign: TextAlign.center,
+      textAlign: align,
+    );
+  }
+}
+
+/// A picture for an emoji. Lessons can use any emoji: if the picture is not
+/// in the app, the phone's own emoji is shown.
+class Picture extends StatelessWidget {
+  final String emoji;
+  final double size;
+  const Picture(this.emoji, {super.key, required this.size});
+
+  static String assetFor(String emoji) {
+    final code = emoji.runes
+        .where((r) => r != 0xfe0f)
+        .map((r) => r.toRadixString(16).padLeft(4, '0'))
+        .join('-');
+    return 'assets/pictures/$code.webp';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (emoji.isEmpty) return const SizedBox();
+    return Image.asset(
+      assetFor(emoji),
+      width: size,
+      height: size,
+      excludeFromSemantics: true,
+      errorBuilder: (context, error, stack) =>
+          Text(emoji, style: TextStyle(fontSize: size * 0.8, height: 1.1)),
+    );
+  }
+}
+
+/// A large row with a picture.
+class PictureTile extends StatelessWidget {
+  final String img;
+  final String title;
+  final String detail;
+  final bool done;
+  final VoidCallback onTap;
+  const PictureTile({
+    super.key,
+    required this.img,
+    required this.title,
+    required this.detail,
+    this.done = false,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final p = Palette.of(context);
+    final radius = BorderRadius.circular(22);
+    return Material(
+      color: p.panel,
+      borderRadius: radius,
+      child: InkWell(
+        borderRadius: radius,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              Picture(img, size: 56),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: t.titleMedium),
+                    Text(
+                      detail,
+                      style: t.bodyMedium?.copyWith(color: p.soft),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                done ? Icons.check_circle : Icons.chevron_right,
+                color: done ? p.accent : p.soft,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -69,11 +161,11 @@ class SpeakButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => IconButton(
-    tooltip: 'Listen',
-    color: Palette.of(context).accent,
-    icon: const Icon(Icons.volume_up),
-    onPressed: () => Speaker.say(text, rate: rate),
-  );
+        tooltip: 'Listen',
+        color: Palette.of(context).accent,
+        icon: const Icon(Icons.volume_up),
+        onPressed: () => Speaker.say(text, rate: rate),
+      );
 }
 
 /// A full-screen exercise: a close button, a progress bar and nothing else.
@@ -219,12 +311,16 @@ class QuizView extends StatefulWidget {
   final void Function(int index, bool correct)? onAnswer;
   final VoidCallback? onDone;
   final bool canRetry;
+
+  /// Plays the part of the video where the answer is.
+  final void Function(int second)? onReplay;
   const QuizView({
     super.key,
     required this.items,
     this.onAnswer,
     this.onDone,
     this.canRetry = true,
+    this.onReplay,
   });
 
   @override
@@ -235,6 +331,7 @@ class _QuizViewState extends State<QuizView> {
   int i = 0;
   int? picked;
   int score = 0;
+  bool english = false;
 
   void _pick(int k) {
     if (picked != null) return;
@@ -250,6 +347,7 @@ class _QuizViewState extends State<QuizView> {
     setState(() {
       i++;
       picked = null;
+      english = false;
     });
     if (i >= widget.items.length) widget.onDone?.call();
   }
@@ -290,12 +388,41 @@ class _QuizViewState extends State<QuizView> {
         ),
         const SizedBox(height: 8),
         Text(q.prompt, style: t.headlineSmall),
+        if (english) ...[
+          const SizedBox(height: 4),
+          Text(q.promptEn, style: t.bodyLarge?.copyWith(color: p.soft)),
+        ],
+        if (q.promptEn.isNotEmpty || q.at != null)
+          Wrap(
+            children: [
+              if (q.promptEn.isNotEmpty) ...[
+                TextButton.icon(
+                  onPressed: () => Speaker.say(q.prompt, rate: 0.4),
+                  icon: const Icon(Icons.volume_up),
+                  label: const Text('Listen'),
+                ),
+                TextButton.icon(
+                  onPressed: () => setState(() => english = !english),
+                  icon: const Icon(Icons.translate),
+                  label: Text(english ? 'Hide English' : 'In English'),
+                ),
+              ],
+              if (q.at != null && widget.onReplay != null)
+                TextButton.icon(
+                  onPressed: () => widget.onReplay!(q.at!),
+                  icon: const Icon(Icons.replay),
+                  label: const Text('Watch this part'),
+                ),
+            ],
+          ),
         const SizedBox(height: 20),
         for (var k = 0; k < q.options.length; k++)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: _Option(
-              text: q.options[k],
+              text: english && k < q.optionsEn.length
+                  ? '${q.options[k]}\n${q.optionsEn[k]}'
+                  : q.options[k],
               right: picked != null && k == q.answer,
               wrong: picked == k && k != q.answer,
               onTap: picked == null ? () => _pick(k) : null,

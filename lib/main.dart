@@ -2,9 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'models.dart';
+import 'notify.dart';
 import 'progress.dart';
 import 'screens/library.dart';
+import 'screens/speaking.dart';
 import 'screens/today.dart';
+import 'screens/topics.dart';
+import 'screens/videos.dart';
 import 'services.dart';
 import 'theme.dart';
 
@@ -44,6 +48,17 @@ class _ShellState extends State<Shell> {
     _load();
   }
 
+  Future<void> _askThenPlan(Progress p) async {
+    if (p.reminderOn) await Notify.askPermission();
+    await Notify.plan(p);
+  }
+
+  void _changed() {
+    setState(() {});
+    final p = progress;
+    if (p != null) Notify.plan(p);
+  }
+
   Future<void> _load() async {
     if (content == null) {
       final c = await ContentRepo.local();
@@ -53,6 +68,7 @@ class _ShellState extends State<Shell> {
         content = c;
         progress = p;
       });
+      _askThenPlan(p);
     }
     final fresh = await ContentRepo.fetch();
     if (!mounted) return;
@@ -74,10 +90,24 @@ class _ShellState extends State<Shell> {
         content: c,
         progress: p,
         onRefresh: _load,
-        onChanged: () => setState(() {}),
+        onChanged: _changed,
       ),
-      StoriesScreen(content: c, progress: p),
-      GrammarScreen(content: c),
+      TopicsScreen(
+        content: c,
+        progress: p,
+        onChanged: _changed,
+      ),
+      SpeakScreen(
+        content: c,
+        progress: p,
+        onChanged: _changed,
+      ),
+      VideosScreen(
+        content: c,
+        progress: p,
+        onChanged: _changed,
+      ),
+      ReadScreen(content: c, progress: p),
     ];
     return Scaffold(
       body: SafeArea(child: pages[tab]),
@@ -86,8 +116,13 @@ class _ShellState extends State<Shell> {
         onDestinationSelected: (i) => setState(() => tab = i),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.today), label: 'Today'),
-          NavigationDestination(icon: Icon(Icons.menu_book), label: 'Stories'),
-          NavigationDestination(icon: Icon(Icons.school), label: 'Grammar'),
+          NavigationDestination(icon: Icon(Icons.grid_view), label: 'Topics'),
+          NavigationDestination(icon: Icon(Icons.mic), label: 'Speak'),
+          NavigationDestination(
+            icon: Icon(Icons.play_circle_outline),
+            label: 'Videos',
+          ),
+          NavigationDestination(icon: Icon(Icons.menu_book), label: 'Read'),
         ],
       ),
     );

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 
 import '../config.dart';
 import '../models.dart';
+import '../notify.dart';
 import '../progress.dart';
 import '../theme.dart';
 
@@ -99,6 +100,9 @@ class SettingsPage extends StatelessWidget {
             style: soft,
           ),
           const SizedBox(height: 28),
+          Text('Reminder', style: t.titleLarge),
+          _ReminderSettings(progress: progress),
+          const SizedBox(height: 28),
           Text('Lessons', style: t.titleLarge),
           const SizedBox(height: 4),
           Text(
@@ -130,6 +134,68 @@ class SettingsPage extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ReminderSettings extends StatefulWidget {
+  final Progress progress;
+  const _ReminderSettings({required this.progress});
+
+  @override
+  State<_ReminderSettings> createState() => _ReminderSettingsState();
+}
+
+class _ReminderSettingsState extends State<_ReminderSettings> {
+  bool blocked = false;
+
+  Future<void> _switch(bool on) async {
+    final allowed = !on || await Notify.askPermission();
+    await widget.progress.setReminder(on: on);
+    await Notify.plan(widget.progress);
+    if (mounted) setState(() => blocked = !allowed);
+  }
+
+  Future<void> _pickTime() async {
+    final m = widget.progress.reminderMinute;
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: m ~/ 60, minute: m % 60),
+    );
+    if (picked == null) return;
+    await widget.progress.setReminder(minute: picked.hour * 60 + picked.minute);
+    await Notify.plan(widget.progress);
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final p = Palette.of(context);
+    final m = widget.progress.reminderMinute;
+    final time = TimeOfDay(hour: m ~/ 60, minute: m % 60).format(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Remind me every day'),
+          subtitle: const Text('Not on days when you already studied.'),
+          value: widget.progress.reminderOn,
+          onChanged: _switch,
+        ),
+        if (blocked)
+          Text(
+            'Your phone blocks notifications for this app. Allow them in the '
+            'phone settings, under Apps, Español.',
+            style: t.bodyMedium?.copyWith(color: p.bad),
+          ),
+        if (widget.progress.reminderOn)
+          OutlinedButton(
+            onPressed: _pickTime,
+            child: Text('Time: $time'),
+          ),
+      ],
     );
   }
 }

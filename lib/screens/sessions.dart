@@ -11,7 +11,13 @@ import '../widgets.dart';
 class CardsPage extends StatefulWidget {
   final Content content;
   final Progress progress;
-  const CardsPage({super.key, required this.content, required this.progress});
+  final List<Word>? only; // extra practice with one topic
+  const CardsPage({
+    super.key,
+    required this.content,
+    required this.progress,
+    this.only,
+  });
 
   @override
   State<CardsPage> createState() => _CardsPageState();
@@ -29,6 +35,11 @@ class _CardsPageState extends State<CardsPage> {
   @override
   void initState() {
     super.initState();
+    if (widget.only != null) {
+      queue = List.of(widget.only!)..shuffle();
+      practice = true;
+      return;
+    }
     final ids = widget.progress.queueToday(widget.content.wordIds).toSet();
     queue = widget.content.words.where((w) => ids.contains(w.es)).toList()
       ..shuffle();
@@ -59,12 +70,12 @@ class _CardsPageState extends State<CardsPage> {
   }
 
   void _practise() => setState(() {
-    queue = List.of(widget.content.words)..shuffle();
-    i = 0;
-    flipped = false;
-    practice = true;
-    finishedStreak = null;
-  });
+        queue = List.of(widget.only ?? widget.content.words)..shuffle();
+        i = 0;
+        flipped = false;
+        practice = true;
+        finishedStreak = null;
+      });
 
   @override
   Widget build(BuildContext context) {
@@ -78,9 +89,13 @@ class _CardsPageState extends State<CardsPage> {
               ? '¡Muy bien!'
               : '¡Racha de $s ${s == 1 ? 'día' : 'días'}!',
           message: s == null
-              ? 'No more cards today.'
+              ? (widget.only == null
+                  ? 'No more cards today.'
+                  : 'You practised the whole topic.')
               : '${streakMessage(s)} Your cards are done for today.',
-          againLabel: 'Extra practice with all cards',
+          againLabel: widget.only == null
+              ? 'Extra practice with all cards'
+              : 'Another round',
           onAgain: _practise,
         ),
       );
@@ -126,6 +141,10 @@ class _CardsPageState extends State<CardsPage> {
                     padding: const EdgeInsets.all(28),
                     child: Column(
                       children: [
+                        if (w.img.isNotEmpty) ...[
+                          Picture(w.img, size: 112),
+                          const SizedBox(height: 18),
+                        ],
                         englishFirst ? en : es,
                         if (!englishFirst) SpeakButton(text: w.es),
                         if (flipped) ...[
@@ -321,6 +340,7 @@ class _ListeningPageState extends State<ListeningPage> {
                     ),
                     const SizedBox(height: 20),
                     if (shown) ...[
+                      if (w.img.isNotEmpty) Picture(w.img, size: 72),
                       SpanishText(w.es, style: t.headlineMedium),
                       const SizedBox(height: 8),
                       Text(
@@ -403,12 +423,12 @@ class _DrillPageState extends State<DrillPage> {
   }
 
   void _again() => setState(() {
-    picks = widget.progress.pickDrill(widget.content.drills);
-    round++;
-    answered = 0;
-    score = 0;
-    done = false;
-  });
+        picks = widget.progress.pickDrill(widget.content.drills);
+        round++;
+        answered = 0;
+        score = 0;
+        done = false;
+      });
 
   @override
   Widget build(BuildContext context) {

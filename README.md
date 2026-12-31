@@ -61,6 +61,10 @@ The app stays on the phone after you remove the cable.
 - **Streak (racha):** a day counts when you finish your cards. Days without cards never break it. One freeze covers a missed day, and a new one comes 7 days after that day. A study day ends at 5 am, so late evenings count.
 - **Listening:** 10 phrases. The ones you missed come back more often.
 - **Weak points:** 9 questions from `drills` in the lessons file. The topic with the most mistakes gets more questions.
+- **Speaking:** repeat phrases after the voice, then play a conversation. The phone checks the words, not the accent.
+- **Videos:** YouTube videos in YouTube's own player, with questions about what you heard and one grammar rule each.
+- **Reminder:** one notification a day (10 pm, change it in Settings), none on days when you studied.
+- **Pictures:** Microsoft Fluent Emoji (MIT licence), in `assets/pictures/`.
 - **Colours:** blue for un / el, pink for una / la. The app follows the phone's dark mode. All colours are in `lib/theme.dart`.
 
 ## New lessons
@@ -75,6 +79,9 @@ When the code changes, GitHub builds a new APK. It is on the Releases page.
 - `rules`: `{session, title, summary, examples[], quiz[]}`
 - `stories`: `{session, title, text, glossary{word: meaning}, questions[]}` (glossary words in lowercase)
 - `drills`: `{id, title, tip, items[]}`
+- `topics`: `{id, title, img}`; each word can have `topic` and `img` (an emoji)
+- `roleplays`: `{id, title, place, img, turns[{say, sayEn, task, en, answers[]}]}`
+- `videos`: `{id (YouTube), title, channel, level, minutes, about, words{}, questions[], rule}`; video questions also have `promptEn`, `optionsEn[]` and `at` (second in the video)
 - quiz items, questions and drill items: `{prompt, options[], answer (position, starting at 0), explain?}`
 
 ## Developer notes

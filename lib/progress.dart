@@ -134,9 +134,50 @@ class Progress {
   bool get listeningDone => p.getInt('listen_day') == today;
   bool get drillDone => p.getInt('drill_day') == today;
   bool get storyDone => p.getInt('story_day') == today;
+  bool get speakingDone => p.getInt('speak_day') == today;
   Future<void> finishListening() => p.setInt('listen_day', today);
   Future<void> finishDrill() => p.setInt('drill_day', today);
   Future<void> finishStory() => p.setInt('story_day', today);
+  Future<void> finishSpeaking() => p.setInt('speak_day', today);
+
+  // ------------------------------------------------------------ speaking
+
+  int speakingMisses(String id) => p.getInt('sm_$id') ?? 0;
+  Future<void> answerSpeaking(String id, bool correct) =>
+      _score('sm_$id', correct);
+
+  int timesPlayed(RolePlay r) => p.getInt('rp_${r.id}') ?? 0;
+  Future<void> finishRolePlay(RolePlay r) async {
+    await p.setInt('rp_${r.id}', timesPlayed(r) + 1);
+    await finishSpeaking();
+  }
+
+  // ---------------------------------------------------------- reminder
+
+  bool get reminderOn => (p.getInt('remind_on') ?? 1) == 1;
+  int get reminderMinute => p.getInt('remind_at') ?? 22 * 60;
+  Future<void> setReminder({bool? on, int? minute}) async {
+    if (on != null) await p.setInt('remind_on', on ? 1 : 0);
+    if (minute != null) await p.setInt('remind_at', minute);
+  }
+
+  // -------------------------------------------------------------- videos
+
+  bool videoDone(Video v) => (p.getInt('vw_${v.id}') ?? 0) > 0;
+  Future<void> finishVideo(Video v) => p.setInt('vw_${v.id}', 1);
+
+  /// The conversation you have played the least, in lesson order.
+  RolePlay? nextRolePlay(List<RolePlay> all) => all.isEmpty
+      ? null
+      : all.reduce((a, b) => timesPlayed(b) < timesPlayed(a) ? b : a);
+
+  /// Phrases for "Repeat after me": hard ones first, then words you know.
+  List<String> pickSpeaking(List<String> ids, {int n = 8, Random? rng}) {
+    final all = [...ids]..shuffle(rng);
+    int rank(String id) => speakingMisses(id) * 2 + (isIntroduced(id) ? 1 : 0);
+    all.sort((a, b) => rank(b).compareTo(rank(a)));
+    return all.take(n).toList();
+  }
 
   /// Up to half the round is phrases you misheard before. The rest are
   /// cards you have already met, then other phrases if there aren't enough.
@@ -211,8 +252,9 @@ class Progress {
     'listen_day',
     'drill_day',
     'story_day',
+    'speak_day',
   };
-  static const _prefixes = ['box_', 'due_', 'lm_', 'dm_'];
+  static const _prefixes = ['box_', 'due_', 'lm_', 'dm_', 'sm_', 'rp_', 'vw_'];
 
   bool _isProgressKey(String k) =>
       _exact.contains(k) || _prefixes.any(k.startsWith);
