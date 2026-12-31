@@ -42,9 +42,11 @@ class Mic {
       await _stt.listen(
         onResult: (r) =>
             onWords([for (final a in r.alternates) a.recognizedWords]),
-        localeId: 'es_ES',
-        listenFor: const Duration(seconds: 14),
-        pauseFor: const Duration(seconds: 4),
+        listenOptions: SpeechListenOptions(
+          localeId: 'es_ES',
+          listenFor: const Duration(seconds: 14),
+          pauseFor: const Duration(seconds: 4),
+        ),
       );
     } catch (_) {
       _end();
